@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - TouristLink</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1F2937;
+            background: #F9FAFB;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1E40AF 0%, #0284C7 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #FBBF24;
+        }
+
+        .hero-small {
+            background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 50%, #1E40AF 100%);
+            color: white;
+            padding: 8rem 2rem 3rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-small h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-small p {
+            font-size: 1.2rem;
+            color: #E0F2FE;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .historia {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .historia h2 {
+            color: #1E40AF;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #F97316;
+            padding-bottom: 0.5rem;
+        }
+
+        .historia p {
+            font-size: 1.1rem;
+            color: #4B5563;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .mvv-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .mvv-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .mvv-card h2 {
+            color: #1E40AF;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mvv-icon {
+            font-size: 2.5rem;
+        }
+
+        .mvv-card p {
+            font-size: 1.05rem;
+            color: #4B5563;
+            line-height: 1.8;
+        }
+
+        .valores {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .valores h2 {
+            color: #1E40AF;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 3px solid #F97316;
+            padding-bottom: 0.5rem;
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .valor-item {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #F0FDFA 0%, #E0F2FE 100%);
+            border-radius: 10px;
+            border-left: 4px solid #0EA5E9;
+            transition: all 0.3s;
+        }
+
+        .valor-item:hover {
+            border-left-color: #F97316;
+            transform: translateX(5px);
+        }
+
+        .valor-item h3 {
+            color: #0284C7;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .valor-item p {
+            color: #4B5563;
+            font-size: 0.95rem;
+        }
+
+        .organigrama {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .organigrama h2 {
+            color: #1E40AF;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 3px solid #F97316;
+            padding-bottom: 0.5rem;
+        }
+
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .org-level {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .org-box {
+            background: linear-gradient(135deg, #1E40AF 0%, #0284C7 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);
+            transition: all 0.3s;
+        }
+
+        .org-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.5);
+        }
+
+        .org-box.ceo {
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .org-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .org-box p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .org-connector {
+            width: 2px;
+            height: 30px;
+            background: #0284C7;
+            margin: 0 auto;
+        }
+
+        footer {
+            background: #1F2937;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #1E40AF 0%, #0284C7 100%);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                display: none;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                padding: 1rem 2rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero-small h1 {
+                font-size: 2rem;
+            }
+
+            .historia, .valores, .organigrama {
+                padding: 2rem 1.5rem;
+            }
+
+            .org-box {
+                min-width: 150px;
+                padding: 1rem 1.5rem;
+            }
+
+            .valores-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .mvv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .valores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="https://i.postimg.cc/mgDdwWYJ/tourist-link-logo.png" alt="TouristLink Logo" class="logo-img">
+                <div class="logo-text"><span style="color: white;">Tourist</span><span style="color: #FBBF24;">Link</span></div>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul id="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#" style="color: #FBBF24;">Sobre Nosotros</a></li>
+                <li><a href="index.html#servicios">Servicios</a></li>
+                <li><a href="index.html#planes">Planes</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-small">
+        <h1>Sobre Nosotros</h1>
+        <p>Conoce nuestra historia, misión, visión y valores</p>
+    </section>
+
+    <div class="container">
+        <section class="historia">
+            <h2>📖 Nuestra Historia</h2>
+            <p>
+                TouristLink nace de la visión de democratizar el acceso al mercado turístico digital en Puerto Plata y República Dominicana. Reconociendo que muchas pequeñas y medianas empresas del sector turístico carecen de recursos para crear su propia presencia en línea, decidimos crear una plataforma que les permitiera competir en igualdad de condiciones con empresas más grandes.
+            </p>
+            <p>
+                Nuestra plataforma surge como respuesta a una necesidad real: conectar los tesoros turísticos locales con viajeros de todo el mundo mediante la tecnología de tours virtuales inmersivos. Desde artesanos que crean obras únicas hasta operadores de excursiones que conocen cada rincón de nuestra región, todos merecen la oportunidad de mostrar sus servicios al mundo.
+            </p>
+            <p>
+                Con sede en Calle Beller #45, Puerto Plata, nos enfocamos en impulsar el desarrollo económico local mediante la innovación tecnológica accesible. Creemos firmemente que el turismo virtual no reemplaza la experiencia de viajar, sino que la complementa, permitiendo a los usuarios explorar, planificar y conectar con destinos antes de visitarlos físicamente.
+            </p>
+            <p>
+                Hoy, TouristLink representa más que una plataforma tecnológica: somos un puente entre la tradición turística dominicana y el futuro digital, un espacio donde las pequeñas y medianas empresas encuentran oportunidades y donde los viajeros descubren experiencias auténticas.
+            </p>
+        </section>
+
+        <div class="mvv-grid">
+            <div class="mvv-card">
+                <h2><span class="mvv-icon">🎯</span> Misión</h2>
+                <p>
+                    Conectar digitalmente a las pequeñas y medianas empresas turísticas de República Dominicana con viajeros globales mediante experiencias virtuales inmersivas que promuevan el turismo local, faciliten el comercio electrónico y democraticen el acceso a las oportunidades del mercado digital.
+                </p>
+            </div>
+
+            <div class="mvv-card">
+                <h2><span class="mvv-icon">🌟</span> Visión</h2>
+                <p>
+                    Consolidarnos como una plataforma de referencia en turismo virtual para Puerto Plata, conectando pequeñas y medianas empresas locales con viajeros de diferentes países, contribuyendo al desarrollo económico de nuestra comunidad mediante la innovación digital accesible y promoviendo el turismo sostenible en la región.
+                </p>
+            </div>
+        </div>
+
+        <section class="valores">
+            <h2>💎 Nuestros Valores</h2>
+            <div class="valores-grid">
+                <div class="valor-item">
+                    <h3>🤝 Inclusión Digital</h3>
+                    <p>Creemos que todas las empresas, sin importar su tamaño, merecen oportunidades en el mundo digital. Trabajamos para eliminar barreras tecnológicas y económicas.</p>
+                </div>
+
+                <div class="valor-item">
+                    <h3>🏝️ Autenticidad Local</h3>
+                    <p>Valoramos y promovemos la cultura, tradiciones y productos genuinos de cada comunidad, respetando la identidad de cada negocio y artesano.</p>
+                </div>
+
+                <div class="valor-item">
+                    <h3>💡 Innovación Accesible</h3>
+                    <p>Implementamos tecnología de vanguardia pero la hacemos simple y accesible. Innovamos constantemente sin complicaciones innecesarias.</p>
+                </div>
+
+                <div class="valor-item">
+                    <h3>🤲 Colaboración Win-Win</h3>
+                    <p>Construimos relaciones de beneficio mutuo donde el éxito de nuestros clientes es nuestro éxito, fomentando un ecosistema fortalecido.</p>
+                </div>
+
+                <div class="valor-item">
+                    <h3>🔒 Transparencia y Confianza</h3>
+                    <p>Operamos con honestidad total en precios, comisiones y resultados. Protegemos datos y garantizamos transacciones seguras.</p>
+                </div>
+
+                <div class="valor-item">
+                    <h3>🌱 Sostenibilidad Turística</h3>
+                    <p>Promovemos un turismo responsable que beneficie a las comunidades locales, preserve el medio ambiente y genere desarrollo sostenible.</p>
+                </div>
+
+                <div class="valor-item">
+                    <h3>⭐ Excelencia en Servicio</h3>
+                    <p>Nos comprometemos a ofrecer soporte excepcional, contenido de alta calidad y experiencias sobresalientes para usuarios y empresas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="organigrama">
+            <h2>🏢 Estructura Organizacional</h2>
+            <div class="org-chart">
+                <div class="org-level">
+                    <div class="org-box ceo">
+                        <h3>Dirección General</h3>
+                        <p>CEO/Fundador</p>
+                    </div>
+                </div>
+
+                <div class="org-connector"></div>
+
+                <div class="org-level">
+                    <div class="org-box">
+                        <h3>Gerencia de Operaciones y Contenido</h3>
+                        <p>Producción de tours virtuales y coordinación con pequeñas y medianas empresas</p>
+                    </div>
+
+                    <div class="org-box">
+                        <h3>Gerencia de Tecnología y Desarrollo</h3>
+                        <p>Plataforma web, seguridad y soporte técnico</p>
+                    </div>
+
+                    <div class="org-box">
+                        <h3>Gerencia de Marketing y Ventas</h3>
+                        <p>Promoción digital, captación de clientes y redes sociales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 TouristLink - Rutas sin fronteras. Todos los derechos reservados.</p>
+        <p>Impulsando el turismo digital en Puerto Plata y República Dominicana</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('nav');
+            const menu = document.getElementById('menu');
+            
+            if (!nav.contains(event.target) && menu.classList.contains('active')) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
